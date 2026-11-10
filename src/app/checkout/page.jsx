@@ -64,7 +64,7 @@ const CheckoutPage = () => {
                 return acc + precioUnitario * item.quantity;
             }, 0);
 
-            const envio = subtotalConMayor > 150000 ? 0 : costoEnvio;
+            const envio = aplicarMayor ? 0 : costoEnvio;
             const total = (Math.round(subtotalConMayor) + envio).toFixed(0);
             const contents = cartItems.map(item => {
                 const precio = Number(item.precio);
@@ -92,7 +92,7 @@ const CheckoutPage = () => {
 
     const calcularTotal = () => {
         const subtotalConMayor = calcularSubtotalConMayor();
-        const envio = subtotalConMayor > 150000 ? 0 : costoEnvio;
+        const envio = isMayorCompra() ? 0 : costoEnvio;
 
         return (Math.round(subtotalConMayor) + envio).toFixed(0);
     };

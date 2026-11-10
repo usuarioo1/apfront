@@ -1,3 +1,5 @@
+import { Tag } from "lucide-react";
+import FranjaInformativa from "@/components/WholeSale";
 import ListaDeAnillos from "./ListaDeAnillos";
 
 export const metadata = {
@@ -17,19 +19,36 @@ const page = () => {
 
 
 
-  const imageUrl = 'https://www.corsojewelry.com/cdn/shop/articles/16-LAPISLAZULI.jpg?v=1715104454';
+  const imageUrl = 'https://res.cloudinary.com/dpbpyzl96/image/upload/v1729386317/apweb/b4anjv95ulg2sqkmc9cj.jpg';
 
   return (
     <div>
-      <div className="relative w-full h-64 flex items-center justify-center text-white text-7xl font-bold">
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${imageUrl})` }}
-      ></div>
-      <div className="absolute inset-0 bg-black opacity-50"></div>
-      <span className="relative">Ofertas</span>
-    </div>
-    <ListaDeAnillos />
+      <div className="relative w-full h-64 md:h-72 flex items-center justify-center overflow-hidden bg-blue-950">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${imageUrl})` }}
+        ></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-950 via-blue-900/90 to-blue-950/70"></div>
+        <div
+          className="absolute inset-0 opacity-20"
+          style={{ backgroundImage: 'radial-gradient(circle at 25% 30%, rgba(251,191,36,0.35), transparent 45%), radial-gradient(circle at 80% 70%, rgba(251,191,36,0.25), transparent 40%)' }}
+        ></div>
+        <div className="relative flex flex-col items-center gap-3 px-4 text-center">
+          <span className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-4 py-1.5 text-xs sm:text-sm font-bold uppercase tracking-widest text-blue-950 shadow-lg">
+            <Tag size={14} strokeWidth={2.5} />
+            Promoción
+          </span>
+          <h1 className="text-5xl sm:text-7xl font-bold text-white tracking-tight drop-shadow-lg">
+            Ofertas
+          </h1>
+          <div className="h-1 w-24 rounded-full bg-gradient-to-r from-transparent via-amber-400 to-transparent"></div>
+          <p className="text-sm sm:text-base text-blue-100">
+            Anillos de lapislázuli con precios exclusivos
+          </p>
+        </div>
+      </div>
+      <FranjaInformativa />
+      <ListaDeAnillos />
     </div>
   )
 }

@@ -1,0 +1,4 @@
+[     451ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom.development.js:38559
+[     579ms] [LOG] Facebook Pixel inicializado correctamente @ webpack-internal:///(app-pages-browser)/./src/components/FacebookPixel.jsx:21
+[     584ms] [LOG] Facebook Pixel inicializado correctamente @ webpack-internal:///(app-pages-browser)/./src/components/FacebookPixel.jsx:21
+[    5283ms] [WARNING] The resource https://www.facebook.com/tr?id=775479162315978&ev=PageView&noscript=1 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/ofertas:0

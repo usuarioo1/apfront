@@ -1,26 +1,28 @@
-import { apiAnillos } from "@/utils/api";
-
+// Usar la API interna para no exponer variables de entorno
 export async function getAnillos() {
-  const res = await fetch(apiAnillos);
-  const data = await res.json();
-  return data.info; // Accede a la propiedad "info"
+    const res = await fetch('/api/anillos');
+    const data = await res.json();
+    if (!data.success && data.error) {
+        throw new Error(data.error);
+    }
+    return data.info;
 }
 
-// anillosApi.js
 export const getAnilloById = async (id) => {
-  try {
-    const response = await fetch(`${apiAnillos}/${id}`);  // Ajusta la ruta según tu backend
-    const data = await response.json();
-
-    // Asegurarse de que la propiedad 'info' existe en el objeto de respuesta
-    if (data && data.success && data.info) {
-      return data.info;  // Retorna el objeto 'info', que contiene los detalles del anillo
-    } else {
-      console.error('Anillo no encontrado en la respuesta');
-      return null;
+    try {
+        const response = await fetch(`/api/anillos/${id}`);
+        const data = await response.json();
+        if (!data.success && data.error) {
+            throw new Error(data.error);
+        }
+        if (data && data.success && data.info) {
+            return data.info;
+        } else {
+            console.error('Anillo no encontrado en la respuesta');
+            return null;
+        }
+    } catch (error) {
+        console.error('Error fetching anillo by id:', error);
+        return null;
     }
-  } catch (error) {
-    console.error('Error fetching anillo by id:', error);
-    return null;
-  }
 };

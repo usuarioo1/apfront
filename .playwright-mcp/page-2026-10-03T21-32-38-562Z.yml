@@ -1,0 +1,76 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e4]:
+      - link "Artesanías Pachy" [ref=e5] [cursor=pointer]:
+        - /url: /
+      - generic [ref=e12]:
+        - link [ref=e14] [cursor=pointer]:
+          - /url: /cart
+        - button [ref=e18] [cursor=pointer]
+    - generic [ref=e22]:
+      - link "Inicio" [ref=e23] [cursor=pointer]:
+        - /url: /
+      - link "Quiénes Somos" [ref=e24] [cursor=pointer]:
+        - /url: /about
+      - generic [ref=e25]:
+        - paragraph [ref=e26]: Productos
+        - generic [ref=e27]:
+          - link "Colgantes" [ref=e28] [cursor=pointer]:
+            - /url: /colgantes
+          - link "Pulseras" [ref=e29] [cursor=pointer]:
+            - /url: /pulseras
+          - link "Conjuntos" [ref=e30] [cursor=pointer]:
+            - /url: /conjuntos
+          - link "Collares" [ref=e31] [cursor=pointer]:
+            - /url: /collares
+          - link "Aros" [ref=e32] [cursor=pointer]:
+            - /url: /aros
+          - link "Figuras" [ref=e33] [cursor=pointer]:
+            - /url: /figuras
+          - link "Cadenas" [ref=e34] [cursor=pointer]:
+            - /url: /cadenas
+          - link "Accesorios" [ref=e35] [cursor=pointer]:
+            - /url: /accesorios
+          - link "Todos los productos" [ref=e36] [cursor=pointer]:
+            - /url: /catalogo
+      - link "Contacto" [ref=e37] [cursor=pointer]:
+        - /url: /contacto
+      - link "Ver Carrito" [ref=e39] [cursor=pointer]:
+        - /url: /cart
+  - generic [ref=e43]:
+    - generic [ref=e45]:
+      - paragraph [ref=e58]: Precios por mayor en compras superiores a $100.000
+      - paragraph [ref=e66]: Envío gratis en compras superiores a $100.000
+    - generic [ref=e67]:
+      - heading "Carrito de Compras" [level=1] [ref=e68]
+      - paragraph [ref=e69]:
+        - text: Tu carrito está vacío.
+        - link "¡Compra algo!" [ref=e70] [cursor=pointer]:
+          - /url: /productos
+      - generic [ref=e71]:
+        - 'heading "Total: $0" [level=2] [ref=e72]'
+        - button "Continuar con la Compra" [disabled] [ref=e73]
+  - contentinfo [ref=e74]:
+    - generic [ref=e75]:
+      - navigation [ref=e76]:
+        - heading "Empresa" [level=6] [ref=e77]
+        - link "Sobre Nosotros" [ref=e78] [cursor=pointer]:
+          - /url: /about
+        - link "Contacto" [ref=e79] [cursor=pointer]:
+          - /url: /contacto
+        - link "Terminos y condiciones" [ref=e80] [cursor=pointer]:
+          - /url: /terminos
+      - navigation [ref=e81]:
+        - heading "Contacto" [level=6] [ref=e82]
+        - paragraph [ref=e83]: Monjitas 873 LOCAL 577,
+        - paragraph [ref=e84]: Galería Plaza de Armas,
+        - paragraph [ref=e85]: Santiago, Chile
+        - paragraph [ref=e86]: "telefono: +56 9 3867 7974"
+      - link [ref=e88] [cursor=pointer]:
+        - /url: https://getlogovector.com/mercado-pago-logo-vector-svg/
+        - img "Mercado Pago Logo" [ref=e89]
+      - paragraph [ref=e91]:
+        - text: Todos los derechos reservados a
+        - strong [ref=e92]: Artesanías Pachy
+        - text: © 2026
+  - button "Contactar por WhatsApp" [ref=e93] [cursor=pointer]

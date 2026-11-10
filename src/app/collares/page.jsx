@@ -9,7 +9,7 @@ export const metadata = {
     title: "Collares de Lapislázuli | Artesanías Pachy",
     description: "Collares artesanales de lapislázuli chileno. Diseños únicos y elegantes.",
     images: [{
-      url: "https://www.corsojewelry.com/cdn/shop/articles/16-LAPISLAZULI.jpg?v=1715104454",
+      url: "https://res.cloudinary.com/dpbpyzl96/image/upload/v1729386317/apweb/b4anjv95ulg2sqkmc9cj.jpg",
       width: 1200,
       height: 630,
       alt: "Collares de Lapislázuli"
@@ -24,7 +24,7 @@ const page = () => {
 
 
 
-    const imageUrl = 'https://www.corsojewelry.com/cdn/shop/articles/16-LAPISLAZULI.jpg?v=1715104454';
+    const imageUrl = 'https://res.cloudinary.com/dpbpyzl96/image/upload/v1729386317/apweb/b4anjv95ulg2sqkmc9cj.jpg';
 
     return (
         <div>

@@ -117,7 +117,7 @@ export default function Component() {
         // Calcular total y costo de envío con descuento si aplica
         const total = calcularTotal();
         const aplicarMayor = isMayorCompra();
-        const costoEnvio = total > 150000 ? 0 : (costosEnvio[formData.region] || 0);
+        const costoEnvio = isMayorCompra() ? 0 : (costosEnvio[formData.region] || 0);
 
         // Mapear cartItems para incluir _id, name, quantity, precio (lo que pide backend)
         const cartItemsConId = cartItems.map(item => ({

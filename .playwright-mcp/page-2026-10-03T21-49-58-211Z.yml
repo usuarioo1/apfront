@@ -1,0 +1,47 @@
+- generic [active] [ref=f5e1]:
+  - navigation [ref=f5e2]:
+    - generic [ref=f5e4]:
+      - link "Artesanías Pachy" [ref=f5e5] [cursor=pointer]:
+        - /url: /
+      - generic [ref=f5e12]:
+        - link "Inicio" [ref=f5e13] [cursor=pointer]:
+          - /url: /
+        - link "Quiénes Somos" [ref=f5e14] [cursor=pointer]:
+          - /url: /about
+        - button "Productos" [ref=f5e16] [cursor=pointer]
+        - link "Contacto" [ref=f5e19] [cursor=pointer]:
+          - /url: /contacto
+      - link [ref=f5e22] [cursor=pointer]:
+        - /url: /cart
+  - generic [ref=f5e26]:
+    - generic [ref=f5e31]:
+      - generic [ref=f5e32]: Promoción
+      - heading "Ofertas" [level=1] [ref=f5e36]
+      - paragraph [ref=f5e38]: Anillos de lapislázuli con precios exclusivos
+    - generic [ref=f5e40]:
+      - paragraph [ref=f5e53]: Precios por mayor en compras superiores a $100.000
+      - paragraph [ref=f5e61]: Envío gratis en compras superiores a $100.000
+  - contentinfo [ref=f5e64]:
+    - generic [ref=f5e65]:
+      - navigation [ref=f5e66]:
+        - heading "Empresa" [level=6] [ref=f5e67]
+        - link "Sobre Nosotros" [ref=f5e68] [cursor=pointer]:
+          - /url: /about
+        - link "Contacto" [ref=f5e69] [cursor=pointer]:
+          - /url: /contacto
+        - link "Terminos y condiciones" [ref=f5e70] [cursor=pointer]:
+          - /url: /terminos
+      - navigation [ref=f5e71]:
+        - heading "Contacto" [level=6] [ref=f5e72]
+        - paragraph [ref=f5e73]: Monjitas 873 LOCAL 577,
+        - paragraph [ref=f5e74]: Galería Plaza de Armas,
+        - paragraph [ref=f5e75]: Santiago, Chile
+        - paragraph [ref=f5e76]: "telefono: +56 9 3867 7974"
+      - link [ref=f5e78] [cursor=pointer]:
+        - /url: https://getlogovector.com/mercado-pago-logo-vector-svg/
+        - img "Mercado Pago Logo" [ref=f5e79]
+      - paragraph [ref=f5e81]:
+        - text: Todos los derechos reservados a
+        - strong [ref=f5e82]: Artesanías Pachy
+        - text: © 2026
+  - button "Contactar por WhatsApp" [ref=f5e83] [cursor=pointer]
