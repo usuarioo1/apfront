@@ -8,7 +8,7 @@ const HERO_IMAGE =
 const fieldNotes = [
   { icon: Hand, title: "Hecho a mano", detail: "Taller propio, piezas únicas" },
   { icon: Truck, title: "Envío gratis", detail: "Compras sobre $100.000" },
-  { icon: Boxes, title: "Precios por mayor", detail: "Tiendas y revendedores" },
+  { icon: Boxes, title: "Precios por mayor", detail: "Tiendas y vendedores particulares" },
   { icon: ShieldCheck, title: "Pago seguro", detail: "Pagos con MercadoPago" },
 ];
 
