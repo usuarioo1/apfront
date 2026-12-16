@@ -1,7 +1,8 @@
 import CardCategory from "@/components/CardCategory";
-import Carousel from "@/components/Carousel"
-import Catalogo from "@/components/Catalogo"
+import Hero from "@/components/Hero";
+import Catalogo from "@/components/Catalogo";
 import Lapislazuli from "@/components/Lapislazuli";
+import CtaBand from "@/components/CtaBand";
 
 export const metadata = {
   title: "Inicio - Joyas de Lapislázuli Chileno",
@@ -22,19 +23,17 @@ export const metadata = {
 };
 
 const HomePage = () => {
+  const imageUrl = "https://res.cloudinary.com/dpbpyzl96/image/upload/v1729386317/apweb/b4anjv95ulg2sqkmc9cj.jpg";
 
-  const imageUrl = 'https://res.cloudinary.com/dpbpyzl96/image/upload/v1729386317/apweb/b4anjv95ulg2sqkmc9cj.jpg';
   return (
     <div>
-      <Carousel />
-      
-      <Lapislazuli />
-      <Catalogo  imageUrl={imageUrl} />
-      
+      <Hero />
       <CardCategory />
-      
+      <Catalogo imageUrl={imageUrl} />
+      <Lapislazuli />
+      <CtaBand />
     </div>
-  )
-}
+  );
+};
 
-export default HomePage
+export default HomePage;

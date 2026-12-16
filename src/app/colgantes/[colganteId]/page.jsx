@@ -4,6 +4,8 @@ import Zoom from 'react-medium-image-zoom';
 import 'react-medium-image-zoom/dist/styles.css';
 import { CartContext } from '@/contexts/CartContext'; // Importamos el contexto del carrito
 import { getColgantesById } from '../colgantesApi'; // Función para obtener colgante por ID
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 const DetallesColgante = ({ params }) => {
     const { colganteId } = params; // Tomamos el ID del colgante desde los parámetros de la ruta
@@ -32,16 +34,32 @@ const DetallesColgante = ({ params }) => {
 
     if (loading) {
         return (
-            <div className="flex flex-col justify-center items-center h-96">
-                <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-blue-700 mb-4"></div>
-                <h2 className="text-2xl text-gray-600">Cargando...</h2>
+            <div className="flex min-h-[60vh] items-center justify-center bg-white">
+                <div className="flex flex-col items-center gap-4">
+                    <div className="h-12 w-12 animate-spin rounded-full border-2 border-ink/15 border-t-pyrite-500" aria-hidden="true"></div>
+                    <p className="text-sm uppercase tracking-[0.2em] text-ink/50">Cargando pieza…</p>
+                </div>
             </div>
         );
     }
     if (!colgante) {
         return (
-            <div>
-                <h2>Colgante no encontrado</h2>
+            <div className="flex min-h-[60vh] items-center justify-center bg-white px-4">
+                <div className="flex flex-col items-center py-16 text-center">
+                    <h2 className="font-serif text-3xl leading-[1.1] text-ink sm:text-4xl">
+                        Pieza <em className="italic text-pyrite-600">no encontrada</em>
+                    </h2>
+                    <p className="mt-4 max-w-[48ch] text-base leading-relaxed text-ink/65">
+                        Puede que esta pieza ya no esté disponible.
+                    </p>
+                    <Link
+                        href="/colgantes"
+                        className="group mt-8 inline-flex items-center gap-3 bg-pyrite-400 px-8 py-4 text-sm font-bold uppercase tracking-[0.12em] text-lapis-950 shadow-gold transition-all duration-300 hover:-translate-y-0.5 hover:bg-pyrite-300 hover:shadow-lift"
+                    >
+                        Ver otros colgantes
+                        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" strokeWidth={2.4} aria-hidden="true" />
+                    </Link>
+                </div>
             </div>
         ); // Muestra un mensaje si el colgante no se encuentra
     }
@@ -57,47 +75,76 @@ const DetallesColgante = ({ params }) => {
     const precioMayorTexto = `$${Math.round(precioMayorFinal)}`;
 
     return (
-        <div className="px-4 sm:px-6 lg:px-8 py-10 bg-zinc-100 min-h-screen">
-            <div className="max-w-6xl mx-auto rounded-2xl border border-zinc-200 bg-white overflow-hidden shadow-sm">
-                <div className="grid md:grid-cols-[380px_1fr]">
-                    <div className="bg-zinc-50 p-4 sm:p-6">
-                        <Zoom>
-                            <img
-                                className="w-full aspect-square object-contain rounded-xl cursor-zoom-in"
-                                src={colgante.img}
-                                alt={colgante.name}
-                                onContextMenu={(e) => e.preventDefault()}
-                            />
-                        </Zoom>
-                    </div>
-                    <div className="p-5 sm:p-7 flex flex-col">
-                        <h1 className="text-2xl sm:text-3xl font-semibold text-zinc-900">{colgante.name}</h1>
-                        <p className="text-zinc-500 mt-2 text-sm">Código: {colgante.codigo || 'No disponible'}</p>
+        <div className="bg-white">
+            <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+                {/* Vuelta al listado */}
+                <Link
+                    href="/colgantes"
+                    className="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.16em] text-ink/55 transition-colors duration-200 hover:text-pyrite-600"
+                >
+                    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                    Colgantes
+                </Link>
 
-                        <div className="mt-4 space-y-2 text-sm">
-                            <div className="flex justify-between items-center border-b border-zinc-100 pb-2">
-                                <span className="text-zinc-500">Detalle</span>
-                                <span className="font-semibold text-zinc-900">${Math.round(colgante.precio)}</span>
+                <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:gap-14">
+                    {/* Imagen con zoom */}
+                    <div className="lg:col-span-5">
+                        <div className="border border-ink/10 bg-calcite-100 p-6 sm:p-10">
+                            <Zoom>
+                                <img
+                                    className="w-full cursor-zoom-in object-contain"
+                                    src={colgante.img}
+                                    alt={colgante.name}
+                                    onContextMenu={(e) => e.preventDefault()}
+                                />
+                            </Zoom>
+                        </div>
+                        <p className="mt-3 text-center text-[13px] font-semibold uppercase tracking-[0.22em] text-ink/40">
+                            Haz clic en la imagen para ampliar
+                        </p>
+                    </div>
+
+                    {/* Ficha */}
+                    <div className="flex flex-col lg:col-span-7">
+                        <h1 className="font-serif text-3xl leading-[1.1] text-ink sm:text-4xl lg:text-5xl">
+                            {colgante.name}
+                        </h1>
+                        {colgante.codigo ? (
+                            <p className="tabular mt-3 text-sm text-ink/55">
+                                Código: {colgante.codigo}
+                            </p>
+                        ) : (
+                            <p className="mt-3 text-sm text-ink/55">Código: No disponible</p>
+                        )}
+
+                        <div className="mt-8 max-w-md space-y-3 text-sm">
+                            <div className="flex items-baseline justify-between border-b border-ink/10 pb-3">
+                                <span className="text-[13px] uppercase tracking-[0.14em] text-ink/55">Detalle</span>
+                                <span className="tabular text-lg font-semibold text-ink">${Math.round(colgante.precio)}</span>
                             </div>
-                            <div className="flex justify-between items-center border-b border-zinc-100 pb-2">
-                                <span className="text-zinc-500">Mayor</span>
-                                <span className="font-semibold text-zinc-900">{precioMayorTexto}</span>
+                            <div className="flex items-baseline justify-between border-b border-ink/10 pb-3">
+                                <span className="text-[13px] uppercase tracking-[0.14em] text-ink/55">Mayor</span>
+                                <span className="tabular text-lg font-semibold text-ink">{precioMayorTexto}</span>
                             </div>
-                            <div className="flex justify-between items-center">
-                                <span className="text-zinc-500">Stock</span>
-                                <span className="font-medium text-zinc-700">{colgante.stock}</span>
+                            <div className="flex items-baseline justify-between border-b border-ink/10 pb-3">
+                                <span className="text-[13px] uppercase tracking-[0.14em] text-ink/55">Stock</span>
+                                <span className="tabular text-lg font-medium text-ink/80">{colgante.stock}</span>
                             </div>
                         </div>
 
-                        <button
-                            onClick={handleAddToCart}
-                            className="mt-5 w-full sm:w-auto rounded-full border border-zinc-900 bg-zinc-900 text-white py-2.5 px-6 text-sm font-medium hover:bg-zinc-800 transition-colors duration-200"
-                        >
-                            Agregar al carrito
-                        </button>
+                        <div className="mt-8">
+                            <button
+                                onClick={handleAddToCart}
+                                className="inline-flex w-full items-center justify-center gap-3 bg-pyrite-400 px-8 py-4 text-sm font-bold uppercase tracking-[0.12em] text-lapis-950 shadow-gold transition-all duration-300 hover:-translate-y-0.5 hover:bg-pyrite-300 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pyrite-600 focus-visible:ring-offset-2 sm:w-auto"
+                            >
+                                Agregar al carrito
+                            </button>
+                        </div>
 
-                        <div className="mt-5 pt-4 border-t border-zinc-100">
-                            <p className="text-sm leading-relaxed text-zinc-600">{colgante.descripcion}</p>
+                        <div className="mt-10 max-w-[62ch] border-t border-ink/10 pt-6">
+                            <p className="text-base leading-relaxed text-ink/75">{colgante.descripcion}</p>
                         </div>
                     </div>
                 </div>

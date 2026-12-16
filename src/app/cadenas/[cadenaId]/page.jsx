@@ -4,6 +4,8 @@ import Zoom from 'react-medium-image-zoom';
 import 'react-medium-image-zoom/dist/styles.css';
 import { CartContext } from '@/contexts/CartContext';
 import { getCadenasById } from '../cadenasApi';
+import Link from 'next/link';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 const DetallesCadenas = ({ params }) => {
     const { cadenaId } = params;
@@ -14,15 +16,16 @@ const DetallesCadenas = ({ params }) => {
     useEffect(() => {
         const fetchCadenas = async () => {
             setLoading(true);
+            setCadena(null);
             try {
-                const data = await getCadenasById(cadenaId)
+                const data = await getCadenasById(cadenaId);
                 if (data) {
                     setCadena(data);
                 } else {
-                    console.log('cadena no encontrada')
+                    console.log('Cadena no encontrada');
                 }
             } catch (error) {
-                console.error('no se puso obtener la cadena por id', error)
+                console.error('Error al obtener la cadena por id:', error);
             } finally {
                 setLoading(false);
             }
@@ -32,77 +35,126 @@ const DetallesCadenas = ({ params }) => {
 
     if (loading) {
         return (
-            <div className="flex flex-col justify-center items-center h-96">
-                <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-blue-700 mb-4"></div>
-                <h2 className="text-2xl text-gray-600">Cargando...</h2>
+            <div className="flex min-h-[60vh] items-center justify-center bg-white" role="status" aria-live="polite">
+                <div className="flex flex-col items-center gap-4">
+                    <div className="h-12 w-12 animate-spin rounded-full border-2 border-ink/15 border-t-pyrite-500" aria-hidden="true"></div>
+                    <p className="text-sm uppercase tracking-[0.2em] text-ink/65">Cargando pieza…</p>
+                </div>
             </div>
         );
     }
-    if (!cadena) {
-        return <div><h2>Cadena no encontrada</h2></div>
-    }
 
+    if (!cadena) {
+        return (
+            <div className="flex min-h-[60vh] items-center justify-center bg-white px-4">
+                <div className="flex flex-col items-center py-16 text-center">
+                    <h1 className="font-serif text-3xl leading-[1.1] text-ink sm:text-4xl">
+                        Pieza <em className="italic text-pyrite-600">no encontrada</em>
+                    </h1>
+                    <p className="mt-4 max-w-[48ch] text-base leading-relaxed text-ink/65">
+                        Puede que esta pieza ya no esté disponible.
+                    </p>
+                    <Link
+                        href="/cadenas"
+                        className="group mt-8 inline-flex items-center gap-3 bg-pyrite-400 px-8 py-4 text-sm font-bold uppercase tracking-[0.12em] text-lapis-950 shadow-gold transition-all duration-300 hover:-translate-y-0.5 hover:bg-pyrite-300 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pyrite-600 focus-visible:ring-offset-2"
+                    >
+                        Ver otras cadenas
+                        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" strokeWidth={2.4} aria-hidden="true" />
+                    </Link>
+                </div>
+            </div>
+        );
+    }
 
     const handleAddToCart = () => {
         addItem(cadena);
-        console.log('cadena añadida al carrito', cadena);
     };
 
-    const precioMayor = Number(cadena.precio_por_mayor);
-    const precioDetalle = Number(cadena.precio);
-    const precioMayorFinal = Number.isFinite(precioMayor) ? precioMayor : (Number.isFinite(precioDetalle) ? precioDetalle : 0);
+    const parsePrice = (value) => {
+        if (value === null || value === undefined || (typeof value === 'string' && value.trim() === '')) return null;
+        const numberValue = Number(value);
+        return Number.isFinite(numberValue) ? numberValue : null;
+    };
 
+    const precioDetalle = parsePrice(cadena.precio) ?? 0;
+    const precioMayor = parsePrice(cadena.precio_por_mayor);
+    const precioMayorFinal = precioMayor ?? precioDetalle;
+    const precioMayorTexto = `$${Math.round(precioMayorFinal)}`;
 
     return (
-        <div className="px-4 sm:px-6 lg:px-8 py-10 bg-zinc-100 min-h-screen">
-            <div className="max-w-6xl mx-auto rounded-2xl border border-zinc-200 bg-white overflow-hidden shadow-sm">
-                <div className="grid md:grid-cols-[380px_1fr]">
-                    <div className="bg-zinc-50 p-4 sm:p-6">
-                        <Zoom>
-                            <img
-                                className="w-full aspect-square object-contain rounded-xl cursor-zoom-in"
-                                src={cadena.img}
-                                alt={cadena.name}
-                                onContextMenu={(e) => e.preventDefault()}
-                            />
-                        </Zoom>
+        <div className="bg-white">
+            <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+                {/* Vuelta al listado */}
+                <Link
+                    href="/cadenas"
+                    className="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.16em] text-ink/65 transition-colors duration-200 hover:text-pyrite-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pyrite-600 focus-visible:ring-offset-2"
+                >
+                    <ArrowLeft className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                    Cadenas
+                </Link>
+
+                <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:gap-14">
+                    {/* Imagen con zoom */}
+                    <div className="lg:col-span-5">
+                        <div className="border border-ink/10 bg-calcite-100 p-6 sm:p-10">
+                            <Zoom>
+                                <img
+                                    className="w-full cursor-zoom-in object-contain"
+                                    src={cadena.img}
+                                    alt={cadena.name}
+                                    onContextMenu={(e) => e.preventDefault()}
+                                />
+                            </Zoom>
+                        </div>
+                        <p className="mt-3 text-center text-[13px] font-semibold uppercase tracking-[0.22em] text-ink/65">
+                            Haz clic en la imagen para ampliar
+                        </p>
                     </div>
-                    <div className="p-5 sm:p-7 flex flex-col">
-                        <h1 className="text-2xl sm:text-3xl font-semibold text-zinc-900">{cadena.name}</h1>
-                        <p className="text-zinc-500 mt-2 text-sm">Código: {cadena.codigo || 'No disponible'}</p>
 
-                        <div className="mt-4 space-y-2 text-sm">
-                            <div className="flex justify-between items-center border-b border-zinc-100 pb-2">
-                                <span className="text-zinc-500">Detalle</span>
-                                <span className="font-semibold text-zinc-900">${Math.round(cadena.precio)}</span>
+                    {/* Ficha */}
+                    <div className="flex flex-col lg:col-span-7">
+                        <h1 className="font-serif text-3xl leading-[1.1] text-ink sm:text-4xl lg:text-5xl">
+                            {cadena.name}
+                        </h1>
+                        <p className="tabular mt-3 text-sm text-ink/65">
+                            Código: {cadena.codigo || 'No disponible'}
+                        </p>
+
+                        <div className="mt-8 max-w-md space-y-3 text-sm">
+                            <div className="flex items-baseline justify-between border-b border-ink/10 pb-3">
+                                <span className="text-[13px] uppercase tracking-[0.14em] text-ink/65">Detalle</span>
+                                <span className="tabular text-lg font-semibold text-ink">${Math.round(precioDetalle)}</span>
                             </div>
-                            <div className="flex justify-between items-center border-b border-zinc-100 pb-2">
-                                <span className="text-zinc-500">Mayor</span>
-                                <span className="font-semibold text-zinc-900">${Math.round(precioMayorFinal)}</span>
+                            <div className="flex items-baseline justify-between border-b border-ink/10 pb-3">
+                                <span className="text-[13px] uppercase tracking-[0.14em] text-ink/65">Mayor</span>
+                                <span className="tabular text-lg font-semibold text-ink">{precioMayorTexto}</span>
                             </div>
-                            <div className="flex justify-between items-center">
-                                <span className="text-zinc-500">Stock</span>
-                                <span className="font-medium text-zinc-700">{cadena.stock}</span>
+                            <div className="flex items-baseline justify-between border-b border-ink/10 pb-3">
+                                <span className="text-[13px] uppercase tracking-[0.14em] text-ink/65">Stock</span>
+                                <span className="tabular text-lg font-medium text-ink/80">{cadena.stock}</span>
                             </div>
                         </div>
 
-                        <button
-                            onClick={handleAddToCart}
-                            className="mt-5 w-full sm:w-auto rounded-full border border-zinc-900 bg-zinc-900 text-white py-2.5 px-6 text-sm font-medium hover:bg-zinc-800 transition-colors duration-200"
-                        >
-                            Agregar al carrito
-                        </button>
-
-                        <div className="mt-5 pt-4 border-t border-zinc-100">
-                            <p className="text-sm leading-relaxed text-zinc-600">{cadena.descripcion}</p>
+                        <div className="mt-8">
+                            <button
+                                type="button"
+                                onClick={handleAddToCart}
+                                className="inline-flex w-full items-center justify-center gap-3 bg-pyrite-400 px-8 py-4 text-sm font-bold uppercase tracking-[0.12em] text-lapis-950 shadow-gold transition-all duration-300 hover:-translate-y-0.5 hover:bg-pyrite-300 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pyrite-600 focus-visible:ring-offset-2 sm:w-auto"
+                            >
+                                Agregar al carrito
+                            </button>
                         </div>
+
+                        {cadena.descripcion && (
+                            <div className="mt-10 max-w-[62ch] border-t border-ink/10 pt-6">
+                                <p className="text-base leading-relaxed text-ink/75">{cadena.descripcion}</p>
+                            </div>
+                        )}
                     </div>
                 </div>
             </div>
         </div>
     );
-
-
-}
+};
 
 export default DetallesCadenas;

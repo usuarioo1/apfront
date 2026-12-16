@@ -1,4 +1,4 @@
-import { Inter } from "next/font/google";
+import { Archivo, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import Navbar from '@/components/Navbar';
 import Footer from "@/components/Footer";
@@ -7,7 +7,13 @@ import FloatingWhatsAppButton from "@/components/WhatsappButton";
 import FacebookPixel from "@/components/FacebookPixel";
 
 
-const inter = Inter({ subsets: ["latin"] });
+const archivo = Archivo({ subsets: ["latin"], variable: "--font-sans" });
+const instrumentSerif = Instrument_Serif({
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  variable: "--font-display",
+});
 
 export const metadata = {
   metadataBase: new URL('https://www.artesaniaspachy.cl'),
@@ -111,7 +117,7 @@ export default function RootLayout({ children }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#1e40af" />
+        <meta name="theme-color" content="#0E1D3D" />
         <link rel="canonical" href="https://www.artesaniaspachy.cl" />
         {/* Structured Data JSON-LD */}
         <script
@@ -119,7 +125,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={inter.className}>
+      <body className={`${archivo.variable} ${instrumentSerif.variable} font-sans`}>
         <FacebookPixel />
         <CartContextProvider>
           <Navbar />

@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T00:40:00-03:00",
+  "title": "Design System: Artesanías Pachy",
+  "extensions": {
+    "colorMeta": {
+      "ultramar-noche": {
+        "role": "primary",
+        "displayName": "Ultramar Noche",
+        "canonical": "#091229",
+        "tonalRamp": ["#091229", "#16294F", "#1F3C74", "#2A4F94", "#3A66AF", "#5C86C6", "#8AABDC", "#EEF3FB"]
+      },
+      "ultramar-profundidad": {
+        "role": "primary",
+        "displayName": "Ultramar Profundo",
+        "canonical": "#0E1D3D",
+        "tonalRamp": ["#091229", "#0E1D3D", "#1F3C74", "#2A4F94", "#3A66AF", "#5C86C6", "#8AABDC", "#DCE6F5"]
+      },
+      "pirita-oro": {
+        "role": "secondary",
+        "displayName": "Pirita Oro",
+        "canonical": "#E4C26A",
+        "tonalRamp": ["#4A3A10", "#6B531A", "#8A6A1F", "#C9A23B", "#E4C26A", "#EFD795", "#F6E8C3", "#FBF4E0"]
+      },
+      "pirita-clara": {
+        "role": "secondary",
+        "displayName": "Pirita Clara",
+        "canonical": "#EFD795",
+        "tonalRamp": ["#4A3A10", "#6B531A", "#8A6A1F", "#C9A23B", "#E4C26A", "#EFD795", "#F6E8C3", "#FBF4E0"]
+      },
+      "pirita-bronce": {
+        "role": "secondary",
+        "displayName": "Pirita Bronce",
+        "canonical": "#C9A23B",
+        "tonalRamp": ["#4A3A10", "#6B531A", "#8A6A1F", "#C9A23B", "#E4C26A", "#EFD795", "#F6E8C3", "#FBF4E0"]
+      },
+      "pirita-honda": {
+        "role": "secondary",
+        "displayName": "Pirita Honda",
+        "canonical": "#8A6A1F",
+        "tonalRamp": ["#4A3A10", "#6B531A", "#8A6A1F", "#C9A23B", "#E4C26A", "#EFD795", "#F6E8C3", "#FBF4E0"]
+      },
+      "calcita-luz": {
+        "role": "neutral",
+        "displayName": "Calcita Luz",
+        "canonical": "#FAF8F2",
+        "tonalRamp": ["#6E6858", "#8A816A", "#A99F86", "#C4BBAB", "#D5CDB8", "#E7E1D2", "#F4F1E9", "#FAF8F2"]
+      },
+      "calcita-calida": {
+        "role": "neutral",
+        "displayName": "Calcita Cálida",
+        "canonical": "#F4F1E9",
+        "tonalRamp": ["#6E6858", "#8A816A", "#A99F86", "#C4BBAB", "#D5CDB8", "#E7E1D2", "#F4F1E9", "#FAF8F2"]
+      },
+      "tinta-mineral": {
+        "role": "neutral",
+        "displayName": "Tinta Mineral",
+        "canonical": "#16233F",
+        "tonalRamp": ["#091229", "#16294F", "#1F3C74", "#2A4F94", "#3A66AF", "#5C86C6", "#B9CCEA", "#EEF3FB"]
+      },
+      "blanco-mineral": {
+        "role": "neutral",
+        "displayName": "Blanco Mineral",
+        "canonical": "#FFFFFF",
+        "tonalRamp": ["#6B7078", "#8A8F96", "#AEB1B6", "#C9CBCE", "#E1E2E4", "#EFF0F1", "#F8F8F8", "#FFFFFF"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Instrument Serif — Display",
+        "purpose": "Titulares monumentales: héroe y bandas; el remate en itálica dorada es la firma del sistema."
+      },
+      "headline": {
+        "displayName": "Instrument Serif — Headline",
+        "purpose": "Títulos de sección, sobre claro y sobre oscuro."
+      },
+      "title": {
+        "displayName": "Instrument Serif — Title",
+        "purpose": "Nombres de artefacto en tarjetas de categoría, tarjeta índice y resumen del carrito."
+      },
+      "body": {
+        "displayName": "Archivo — Body",
+        "purpose": "Cuerpo editorial y subcopy con medida 52–65ch; jerarquía secundaria a 13–15px atenuada sobre oscuro."
+      },
+      "label": {
+        "displayName": "Archivo — Voz de Campo",
+        "purpose": "Versalitas espaciadas para nav, sellos, notas y coordenadas; numerales tabulares en todo dato numérico."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 1px 2px rgba(9,18,41,.05), 0 16px 36px -18px rgba(9,18,41,.22)",
+        "purpose": "Reposo de tarjetas y paneles sobre claro."
+      },
+      {
+        "name": "lift",
+        "value": "0 24px 48px -20px rgba(9,18,41,.4)",
+        "purpose": "Estados elevados: hover del botón primario, dropdowns y overlays de nav."
+      },
+      {
+        "name": "gold",
+        "value": "0 12px 28px -12px rgba(201,162,59,.45)",
+        "purpose": "Resplandor de reposo exclusivo del botón de acción primaria; al hover cede el paso a lift."
+      }
+    ],
+    "motion": [
+      {
+        "name": "drift",
+        "value": "drift 26s ease-in-out infinite alternate",
+        "purpose": "Deriva lenta de la fotografía del héroe: escala 1.02 → 1.08 con traslación -1.2% / -1%."
+      },
+      {
+        "name": "draw",
+        "value": "draw 2.6s cubic-bezier(.4,0,.2,1) .3s both",
+        "purpose": "Trazado de curvas de nivel (strokeDashoffset 1 → 0 con pathLength=1 y dasharray 1); bajo prefers-reduced-motion el trazo se muestra completo."
+      },
+      {
+        "name": "ease-state",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Transiciones de color y estado en 200–500ms (nav, botones, velos); el subrayado de nav y el filete de tarjeta usan ease-out."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón primario dorado",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción primaria sobre cualquier fondo: pirita oro con texto ultramar noche, sombra gold en reposo y lift al hover; la flecha avanza 6px.",
+      "html": "<a class='ds-btn-gold' href='#'>Explorar el catálogo<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 12h14'/><path d='m12 5 7 7-7 7'/></svg></a>",
+      "css": ".ds-btn-gold { display: inline-flex; align-items: center; justify-content: center; gap: 12px; background: #E4C26A; color: #091229; font-family: var(--font-sans), system-ui, sans-serif; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; line-height: 1; padding: 16px 32px; border: none; border-radius: 0; text-decoration: none; box-shadow: 0 12px 28px -12px rgba(201,162,59,.45); transition: background .3s, color .3s, transform .3s, box-shadow .3s; } .ds-btn-gold:hover { background: #EFD795; transform: translateY(-2px); box-shadow: 0 24px 48px -20px rgba(9,18,41,.4); } .ds-btn-gold:focus-visible { outline: 2px solid #C9A23B; outline-offset: 2px; } .ds-btn-gold svg { width: 16px; height: 16px; transition: transform .3s; } .ds-btn-gold:hover svg { transform: translateX(6px); }"
+    },
+    {
+      "name": "Botón fantasma oscuro",
+      "kind": "button",
+      "refersTo": "button-ghost-dark",
+      "description": "Acción secundaria sobre fondos ultramar: transparente con hairline calcita al 35% que pasa a pirita al hover.",
+      "html": "<a class='ds-btn-ghost' href='#'>Ver categorías</a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; background: transparent; color: #FAF8F2; border: 1px solid rgba(244,241,233,.35); border-radius: 0; font-family: var(--font-sans), system-ui, sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; line-height: 1; padding: 16px 32px; text-decoration: none; transition: color .3s, border-color .3s; } .ds-btn-ghost:hover { border-color: #E4C26A; color: #EFD795; } .ds-btn-ghost:focus-visible { outline: 2px solid #C9A23B; outline-offset: 2px; }"
+    },
+    {
+      "name": "Tarjeta de categoría con etiqueta de artefacto",
+      "kind": "card",
+      "refersTo": "card-category",
+      "description": "Foto 4:5 con velo ultramar, nombre serif + meta en versalitas, chip-flecha al hover y filete pirita que crece desde la izquierda.",
+      "html": "<a class='ds-card-cat' href='#'><img src='https://res.cloudinary.com/dpbpyzl96/image/upload/v1729644005/apweb/categorias/aytpslpajger7xqgphuw.jpg' alt='Colgantes de lapislázuli'/><span class='ds-card-cat__veil' aria-hidden='true'></span><span class='ds-card-cat__fillet' aria-hidden='true'></span><span class='ds-card-cat__label'><span><span class='ds-card-cat__title'>Colgantes</span><span class='ds-card-cat__meta'>Hecho a mano · pieza única</span></span><span class='ds-card-cat__chip' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h14'/><path d='m12 5 7 7-7 7'/></svg></span></span></a>",
+      "css": ".ds-card-cat { position: relative; display: block; aspect-ratio: 4/5; overflow: hidden; background: #0E1D3D; text-decoration: none; } .ds-card-cat img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 700ms ease-out; } .ds-card-cat:hover img { transform: scale(1.06); } .ds-card-cat__veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,18,41,0) 46%, rgba(9,18,41,.55) 74%, rgba(9,18,41,.88) 100%); transition: opacity 500ms; } .ds-card-cat:hover .ds-card-cat__veil { opacity: .9; } .ds-card-cat__fillet { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #E4C26A; transform: scaleX(0); transform-origin: left; transition: transform 500ms ease-out; } .ds-card-cat:hover .ds-card-cat__fillet { transform: scaleX(1); } .ds-card-cat__label { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 20px; } .ds-card-cat__title { display: block; font-family: var(--font-display), Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.1; color: #FAF8F2; } .ds-card-cat__meta { display: block; margin-top: 6px; font-family: var(--font-sans), system-ui, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: rgba(239,215,149,.85); font-variant-numeric: tabular-nums; } .ds-card-cat__chip { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex: none; border: 1px solid rgba(244,241,233,.3); color: #FAF8F2; opacity: 0; transition: opacity .3s, border-color .3s, color .3s; } .ds-card-cat__chip svg { width: 16px; height: 16px; } .ds-card-cat:hover .ds-card-cat__chip { opacity: 1; border-color: #E4C26A; color: #EFD795; } .ds-card-cat:focus-visible { outline: 2px solid #C9A23B; outline-offset: 2px; }"
+    },
+    {
+      "name": "Dropdown de nav oscuro",
+      "kind": "nav",
+      "refersTo": "nav-dropdown",
+      "description": "Panel ultramar profundo de 240px con borde pirita al 20% y sombra lift; ítems con hover de fondo pirita al 10%.",
+      "html": "<nav class='ds-nav-drop' aria-label='Productos'><a href='#'>Colgantes</a><a href='#'>Pulseras</a><a href='#'>Conjuntos</a><a href='#'>Collares</a><a href='#'>Aros</a><a href='#'>Todos los productos</a></nav>",
+      "css": ".ds-nav-drop { display: inline-block; min-width: 240px; background: #0E1D3D; border: 1px solid rgba(228,194,106,.2); padding: 8px 0; box-shadow: 0 24px 48px -20px rgba(9,18,41,.4); font-family: var(--font-sans), system-ui, sans-serif; } .ds-nav-drop a { display: block; padding: 10px 20px; font-size: 14px; color: rgba(244,241,233,.75); text-decoration: none; transition: background .2s, color .2s; } .ds-nav-drop a:hover { background: rgba(228,194,106,.1); color: #EFD795; } .ds-nav-drop a:focus-visible { outline: 2px solid #C9A23B; outline-offset: -2px; }"
+    },
+    {
+      "name": "Franja de notas de campo",
+      "kind": "custom",
+      "refersTo": "field-notes-band",
+      "description": "Banda de garantías reales que cierra el héroe: vidrio funcional sobre ultramar, grid 2→4 columnas, labels versalitas en pirita clara.",
+      "html": "<dl class='ds-notes'><div><dt>Hecho a mano</dt><dd>Taller propio, piezas únicas</dd></div><div><dt>Envío gratis</dt><dd>Compras sobre $100.000</dd></div><div><dt>Precios por mayor</dt><dd>Tiendas y revendedores</dd></div><div><dt>Pago seguro</dt><dd>Pagos con MercadoPago</dd></div></dl>",
+      "css": ".ds-notes { display: grid; grid-template-columns: repeat(2, 1fr); background: rgba(9,18,41,.7); backdrop-filter: blur(4px); border-top: 1px solid rgba(228,194,106,.2); margin: 0; font-family: var(--font-sans), system-ui, sans-serif; } @media (min-width: 1024px) { .ds-notes { grid-template-columns: repeat(4, 1fr); } } .ds-notes > div { padding: 20px 24px; border-left: 1px solid rgba(228,194,106,.1); } .ds-notes > div:first-child { border-left: none; } .ds-notes dt { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .22em; color: #EFD795; } .ds-notes dd { margin: 4px 0 0; font-size: 13px; line-height: 1.35; color: rgba(244,241,233,.7); font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Link de nav con subrayado animado",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Voz de campo de 13px en calcita al 80%: al hover/foco sube a pirita clara y un subrayado de 1px pirita crece desde la izquierda.",
+      "html": "<a class='ds-nav-link' href='#'>Quiénes Somos</a>",
+      "css": ".ds-nav-link { position: relative; display: inline-block; font-family: var(--font-sans), system-ui, sans-serif; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .18em; color: rgba(244,241,233,.8); text-decoration: none; transition: color .3s; } .ds-nav-link::after { content: ''; position: absolute; left: 0; bottom: -6px; width: 100%; height: 1px; background: #E4C26A; transform: scaleX(0); transform-origin: left; transition: transform .3s ease-out; } .ds-nav-link:hover { color: #EFD795; } .ds-nav-link:hover::after, .ds-nav-link:focus-visible::after { transform: scaleX(1); } .ds-nav-link:focus-visible { outline: 2px solid #C9A23B; outline-offset: 4px; color: #EFD795; }"
+    },
+    {
+      "name": "Tarjeta índice de catálogo",
+      "kind": "card",
+      "refersTo": "card-index",
+      "description": "Panel ultramar noche 4:5 con curvas de nivel doradas dibujándose (draw) y CTA en versalitas pirita; la puerta a todo el catálogo.",
+      "html": "<a class='ds-card-index' href='#'><svg class='ds-card-index__contours' viewBox='0 0 288 288' fill='none' aria-hidden='true'><path pathLength='1' d='M60 190 C 40 130, 90 70, 150 74 C 210 78, 248 130, 230 182 C 214 228, 150 248, 104 226 C 74 212, 62 200, 60 190 Z' stroke='#E4C26A' stroke-opacity='0.5' stroke-width='1.4'/><path pathLength='1' d='M92 172 C 82 132, 116 96, 156 100 C 196 104, 220 138, 208 172 C 198 202, 152 214, 122 200 C 104 192, 94 184, 92 172 Z' stroke='#E4C26A' stroke-opacity='0.28' stroke-width='1.2'/><path pathLength='1' d='M124 156 C 120 134, 138 118, 158 122 C 178 126, 190 144, 182 162 C 176 176, 154 182, 140 174 C 132 170, 126 164, 124 156 Z' stroke='#E4C26A' stroke-opacity='0.16' stroke-width='1'/></svg><span class='ds-card-index__body'><span class='ds-card-index__title'>Todo el catálogo</span><span class='ds-card-index__text'>Las ocho categorías y cada pieza disponible, en una sola vista.</span><span class='ds-card-index__cta'>Ver ahora<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 12h14'/><path d='m12 5 7 7-7 7'/></svg></span></span></a>",
+      "css": ".ds-card-index { position: relative; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; aspect-ratio: 4/5; background: #091229; padding: 24px; text-decoration: none; } .ds-card-index__contours { position: absolute; top: -40px; right: -64px; width: 288px; height: 288px; pointer-events: none; } .ds-card-index__contours path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ds-draw 2.6s cubic-bezier(.4,0,.2,1) .3s both; } @keyframes ds-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } } .ds-card-index__body { position: relative; display: block; } .ds-card-index__title { display: block; font-family: var(--font-display), Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.1; color: #FAF8F2; } .ds-card-index__text { display: block; margin-top: 12px; max-width: 30ch; font-family: var(--font-sans), system-ui, sans-serif; font-size: 13px; line-height: 1.4; color: rgba(244,241,233,.65); } .ds-card-index__cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; font-family: var(--font-sans), system-ui, sans-serif; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .16em; color: #EFD795; transition: color .3s; } .ds-card-index__cta svg { width: 16px; height: 16px; transition: transform .3s; } .ds-card-index:hover .ds-card-index__cta { color: #E4C26A; } .ds-card-index:hover .ds-card-index__cta svg { transform: translateX(6px); } .ds-card-index:focus-visible { outline: 2px solid #C9A23B; outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-card-index__contours path { animation: none; stroke-dashoffset: 0; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Cartografía del Lapislázuli",
+    "overview": "La página es una carta de expedición andina: quien visita no cae en una plantilla de e-commerce con una piedra de fondo, sino que lee el mapa del mineral — el lapislázuli chileno es el terreno y el oro de la pirita traza sus curvas de nivel. El ultramar profundo carga el héroe y las bandas oscuras; la calcita cálida y el blanco portan la lectura; el dorado aparece racionado, solo donde hay acción o veta. La identidad nace del material, no de plantillas: la piedra es la protagonista.\n\nEl carácter es monumental y sobrio: serif de grabado a escala máxima, versalitas espaciadas como voz de archivo de campo, esquinas rectas, sombras suaves con peso y una retícula aireada donde conviven un sello de 10px con tracking 0.3em y un titular de 6rem. La profundidad se lee dos veces: por sombras que levantan la piedra del suelo y por scrims que velan la fotografía. Cada dato visible debe ser verdad del negocio; no hay reclamos inventados.\n\nAlcance honesto: este mundo reemplaza al anterior en la landing (/) y en Navbar y Footer compartidos. El resto de las páginas interiores aún porta el look previo (daisyUI) — es un estado transitorio de migración, no una regla del sistema: se migra antes de mezclar ambos lenguajes en una misma superficie.",
+    "keyCharacteristics": [
+      "El catálogo es el terreno: la página se lee como mapa del mineral, no como vitrina genérica.",
+      "Ultramar profundo carga héroe y bandas oscuras; calcita cálida y blanco portan la lectura.",
+      "El dorado pirita se reserva por ley: acción primaria, vetas/curvas de nivel y filetes de estado.",
+      "Instrument Serif monumental para display; Archivo en versalitas espaciadas con numerales tabulares para la voz de campo.",
+      "Curvas de nivel doradas animadas (SVG con trazo dibujado) repetidas en héroe, tarjeta índice, banda de catálogo y banda de contacto.",
+      "Esquinas cuadradas, sombras suaves con offset, profundidad leída por scrims sobre fotografía."
+    ],
+    "rules": [
+      {
+        "name": "La Ley de la Pirita",
+        "body": "El dorado pirita se reserva por ley para tres usos: la acción primaria, las vetas/curvas de nivel y los filetes de estado (hover, foco). Nunca en superficies extensas, nunca como color de lectura sobre claro (ahí vale solo Pirita Honda), nunca como decoración gratuita.",
+        "section": "colors"
+      },
+      {
+        "name": "La Firma Itálica",
+        "body": "El remate itálico dorado es firma del sistema: una frase por titular clave se remata en cursiva (Pirita Clara) — «hecho joya», «en particular». Nunca un bloque entero en itálica, nunca el remate en otro color.",
+        "section": "typography"
+      },
+      {
+        "name": "La Voz de Campo",
+        "body": "Ninguna etiqueta de UI lleva serif: toda voz de campo es Archivo en versalitas espaciadas. La serif solo inscribe, la grotesk solo etiqueta.",
+        "section": "typography"
+      },
+      {
+        "name": "La Sombra con Peso",
+        "body": "Toda sombra lleva offset y difusión (nunca halo de cero-offset, nunca sombra dura de offset fijo); la profundidad sobre fotografía la declaran los scrims, no las sombras.",
+        "section": "elevation"
+      },
+      {
+        "name": "El Canto Recto",
+        "body": "Esquinas cuadradas por defecto; 2px es el techo del sistema y el círculo solo existe como sello del carrito.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do aplicar La Ley de la Pirita: dorado solo en acción primaria, vetas/curvas de nivel y filetes de estado; sobre claro, solo el paso Pirita Honda con AA.",
+      "Do rotular artefactos con el par firma: nombre en Instrument Serif + versalitas espaciadas con numerales tabulares.",
+      "Do poner scrims antes que texto sobre fotografía (los valores exactos de héroe, tarjeta y banda de catálogo están en Elevation & Depth).",
+      "Do mantener esquinas rectas: radio máximo 2px y círculo solo como sello del carrito.",
+      "Do tematizar el chrome global con la paleta: selección Pirita Oro con texto Ultramar Noche, foco visible con outline Pirita Bronce 2px offset 2px, caret y scrollbar en lapis/calcita.",
+      "Do animar las curvas de nivel con pathLength=1 y respetar prefers-reduced-motion.",
+      "Do mantener cada dato visible como verdad del negocio: garantías reales (hecho a mano, envío gratis sobre $100.000, precios por mayor, MercadoPago, tienda física en Monjitas 873)."
+    ],
+    "donts": [
+      "Don't cocer texto en imágenes: todo titular es texto real, seleccionable y accesible.",
+      "Don't poner kickers/eyebrows sobre los títulos: la voz de campo va al pie, al costado o en la franja, nunca encima del display.",
+      "Don't usar gradient text, vidrio decorativo sin función ni halos de sombra de cero-offset.",
+      "Don't emplear el dorado como color de lectura sobre claro o en superficies extensas.",
+      "Don't redondear esquinas más allá de 2px (excepción única: badge del carrito).",
+      "Don't tratar las páginas interiores como si ya llevaran este mundo: aún portan el look previo (daisyUI) — es estado transitorio; migra antes de mezclar ambos lenguajes en una misma superficie."
+    ]
+  }
+}
