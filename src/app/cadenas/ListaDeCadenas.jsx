@@ -125,7 +125,7 @@ export default function ListaDeCadenas() {
                                     >
                                         <Link
                                             href={`/cadenas/${cadena._id}`}
-                                            className="block overflow-hidden bg-calcite-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pyrite-600 focus-visible:ring-offset-2"
+                                            className="block overflow-hidden bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pyrite-600 focus-visible:ring-offset-2"
                                             aria-label={`Ver ${cadena.name}`}
                                         >
                                             <div className="aspect-square">

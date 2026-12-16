@@ -124,7 +124,7 @@ const ListaDeConjuntos = () => {
                                     >
                                         <Link
                                             href={`/conjuntos/${conjunto._id}`}
-                                            className="block overflow-hidden bg-calcite-100"
+                                            className="block overflow-hidden bg-white"
                                             aria-label={`Ver ${conjunto.name}`}
                                         >
                                             <div className="aspect-square">

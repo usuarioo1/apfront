@@ -124,7 +124,7 @@ export default function ListaDeCollares() {
                                     >
                                         <Link
                                             href={`/collares/${collar._id}`}
-                                            className="block overflow-hidden bg-calcite-100"
+                                            className="block overflow-hidden bg-white"
                                             aria-label={`Ver ${collar.name}`}
                                         >
                                             <div className="aspect-square">

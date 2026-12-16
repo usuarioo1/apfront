@@ -98,7 +98,7 @@ export default function ListaDeColgantes() {
                                     >
                                         <Link
                                             href={`/colgantes/${colgante._id}`}
-                                            className="block overflow-hidden bg-calcite-100"
+                                            className="block overflow-hidden bg-white"
                                             aria-label={`Ver ${colgante.name}`}
                                         >
                                             <div className="aspect-square">

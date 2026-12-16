@@ -124,7 +124,7 @@ const ListaDePulseras = () => {
                                     >
                                         <Link
                                             href={`/pulseras/${pulsera._id}`}
-                                            className="block overflow-hidden bg-calcite-100"
+                                            className="block overflow-hidden bg-white"
                                             aria-label={`Ver ${pulsera.name}`}
                                         >
                                             <div className="aspect-square">
