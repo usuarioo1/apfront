@@ -117,7 +117,7 @@ const Hero = () => {
           <em className="block italic text-pyrite-300 sm:inline">hecho joya</em>
         </h1>
         <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-calcite-100/80 lg:text-xl">
-          Joyas artesanales de lapislázuli chileno y plata alpaca, hechas a
+          Joyas artesanales de lapislázuli chileno en plata, hechas a
           mano una por una. Aros, collares, pulseras y conjuntos únicos, con
           despacho a todo Chile.
         </p>
